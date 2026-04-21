@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:SportShop.Components"
+             x:Class="SportShop.Views.OrderConfirmPage"
+             Title="Заказ подтверждён">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <components:HeaderControl Grid.Row="0" x:Name="headerControl"/>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+                <!-- Успешная иконка -->
+                <Label Text="✅" FontSize="80" HorizontalOptions="Center"/>
+
+                <Label Text="Заказ успешно оформлен!" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#007ACC"/>
+
+                <Frame Padding="20" CornerRadius="15" HasShadow="True" BackgroundColor="#F5F5F5">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="📦 Номер заказа:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="OrderIdLabel" Text="" HorizontalOptions="End"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="💰 Сумма:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="OrderAmountLabel" Text="" HorizontalOptions="End" TextColor="#007ACC"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="💳 Оплата:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="PaymentMethodLabel" Text="" HorizontalOptions="End"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="📅 Дата:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="OrderDateLabel" Text="" HorizontalOptions="End"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="👤 Получатель:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="CustomerNameLabel" Text="" HorizontalOptions="End"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="📞 Телефон:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="PhoneLabel" Text="" HorizontalOptions="End"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="📍 Адрес:" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" x:Name="AddressLabel" Text="" HorizontalOptions="End"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Text="📧 Подтверждение отправлено на email" 
+                       TextColor="Gray" 
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+
+                <Button Text="🏠 На главную" 
+                        BackgroundColor="#007ACC" 
+                        TextColor="White" 
+                        CornerRadius="25" 
+                        HeightRequest="55"
+                        Clicked="OnGoHomeClicked"/>
+
+                <Button Text="📦 Мои заказы" 
+                        BackgroundColor="White" 
+                        TextColor="#007ACC" 
+                        CornerRadius="25" 
+                        HeightRequest="55"
+                        BorderColor="#007ACC"
+                        BorderWidth="2"
+                        Clicked="OnViewOrdersClicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <components:FooterControl Grid.Row="2"/>
+    </Grid>
+</ContentPage>

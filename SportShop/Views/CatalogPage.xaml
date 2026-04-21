@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:SportShop.Components"
+             x:Class="SportShop.Views.CatalogPage"
+             Title="Каталог" Background="SeaShell">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <components:HeaderControl Grid.Row="0" x:Name="HeaderControl"/>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="15">
+                <Label Text="📦 Каталог товаров" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       Margin="0,0,0,20"/>
+
+                <CollectionView ItemsSource="{Binding Products}" SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="15" VerticalItemSpacing="15"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="0" CornerRadius="15" HasShadow="True">
+                                <Grid RowDefinitions="Auto, Auto, Auto, Auto" Padding="10">
+                                    <!-- В ItemTemplate, элемент Image -->
+                                    <Image Grid.Row="0" 
+       Source="{Binding ProductImageSource}" 
+       Aspect="AspectFill" 
+       WidthRequest="150" 
+       HeightRequest="150" 
+       HorizontalOptions="Center"/>
+                                    <Label Grid.Row="1" Text="{Binding Name}" FontAttributes="Bold" FontSize="16" Margin="0,10,0,5"/>
+                                    <Label Grid.Row="2" Text="{Binding Category}" FontSize="12" TextColor="Gray"/>
+                                    <Grid Grid.Row="3" ColumnDefinitions="*, Auto" Margin="0,10,0,0">
+                                        <Label Grid.Column="0" Text="{Binding Price, StringFormat='{0:C}'}" FontSize="18" TextColor="#007ACC" VerticalOptions="Center"/>
+                                        <Button Grid.Column="1" Text="➕" BackgroundColor="#007ACC" TextColor="White" CornerRadius="20" WidthRequest="40" HeightRequest="40" Clicked="OnAddToCartClicked"/>
+                                    </Grid>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <components:FooterControl Grid.Row="2"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:SportShop.Components"
+             x:Class="SportShop.Views.LoginPage"
+             Title="Вход" Background="SeaShell">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <components:HeaderControl Grid.Row="0" x:Name="HeaderControl"/>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+                <Label Text="👤 Вход в аккаунт" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="Введите свои данные для входа" TextColor="Gray" HorizontalOptions="Center"/>
+
+                <Frame Padding="20" CornerRadius="15" HasShadow="True">
+                    <VerticalStackLayout Spacing="15">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Email"/>
+                            <Entry x:Name="EmailEntry" Placeholder="example@mail.ru" Keyboard="Email"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Пароль"/>
+                            <Entry x:Name="PasswordEntry" Placeholder="••••••••" IsPassword="True"/>
+                        </VerticalStackLayout>
+
+                        <Button Text="Войти" BackgroundColor="black" TextColor="White" CornerRadius="25" HeightRequest="50" Clicked="OnLoginClicked"/>
+
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                            <Label Text="Нет аккаунта?"/>
+                            <Label Text="Зарегистрироваться" TextColor="#007ACC" TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnRegisterTapped"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <components:FooterControl Grid.Row="2"/>
+    </Grid>
+</ContentPage>

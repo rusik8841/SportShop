@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SportShop.Components.HeaderControl"
+             BackgroundColor="#333333">
+
+    <Grid ColumnDefinitions="Auto, *, Auto" Padding="15,10" RowDefinitions="Auto, Auto">
+        <Image Grid.Column="0" 
+               Grid.Row="0"
+               Source="https://img.freepik.com/premium-vector/sports-brand-logo-vector-24_666870-2856.jpg" 
+               HeightRequest="50"
+               WidthRequest="50"/>
+
+        <Label Grid.Column="1" 
+               Grid.Row="0"
+               Text="SportShop" 
+               FontSize="24" 
+               FontAttributes="Bold" 
+               TextColor="White"
+               VerticalOptions="Center"
+               Margin="10,0,0,0"/>
+
+        <HorizontalStackLayout Grid.Column="0" 
+                               Grid.ColumnSpan="3"
+                               Grid.Row="1"
+                               Spacing="20"
+                               HorizontalOptions="Center">
+            <Label Text="🏠 ГЛАВНАЯ" 
+                   TextColor="White"
+                   FontSize="14">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnHomeTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="📦 КАТАЛОГ" 
+                   TextColor="White"
+                   FontSize="14">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCatalogTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="🛒 КОРЗИНА" 
+                   TextColor="White"
+                   FontSize="14">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCartTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Column="2" 
+                               Grid.Row="0"
+                               Spacing="10"
+                               HorizontalOptions="End">
+            <Label Text="👤 Вход" 
+                   TextColor="White"
+                   FontSize="14"
+                   TextDecorations="Underline">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLoginTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <Label Text="📝 Регистрация" 
+                   TextColor="White"
+                   FontSize="14"
+                   TextDecorations="Underline">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRegisterTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentView>

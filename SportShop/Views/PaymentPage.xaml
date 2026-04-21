@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:SportShop.Components"
+             xmlns:converters="clr-namespace:SportShop.Converters"
+             x:Class="SportShop.Views.PaymentPage"
+             Title="Оплата" Background="SeaShell">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:CardTypeConverter x:Key="CardTypeConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <components:HeaderControl Grid.Row="0" x:Name="headerControl"/>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <!-- Заголовок -->
+                <Label Text="💳 Оплата заказа" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <!-- Сумма заказа -->
+                <Frame BackgroundColor="white" 
+                       
+                       CornerRadius="15" 
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Сумма к оплате:" 
+                               TextColor="Black" 
+                               FontSize="16"
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="TotalAmountLabel" 
+                               Text="0 ₽" 
+                               TextColor="black" 
+                               FontSize="32" 
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Выбор типа карты -->
+                <Label Text="Выберите тип карты" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
+
+                <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+                    <Frame Grid.Column="0" 
+                           x:Name="MirCardFrame"
+                           Padding="15" 
+                           CornerRadius="10" 
+                           BackgroundColor="#F5F5F5"
+                           HasShadow="True">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMirCardTapped"/>
+                        </Frame.GestureRecognizers>
+                        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                            <Label Text="" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="МИР" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="1" 
+                           x:Name="VisaCardFrame"
+                           Padding="15" 
+                           CornerRadius="10" 
+                           BackgroundColor="#F5F5F5"
+                           HasShadow="True">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnVisaCardTapped"/>
+                        </Frame.GestureRecognizers>
+                        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                            <Label Text="" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Visa" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="2" 
+                           x:Name="MastercardFrame"
+                           Padding="15" 
+                           CornerRadius="10" 
+                           BackgroundColor="#F5F5F5"
+                           HasShadow="True">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMastercardTapped"/>
+                        </Frame.GestureRecognizers>
+                        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                            <Label Text="" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Mastercard" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Форма оплаты -->
+                <Frame Padding="20" CornerRadius="15" HasShadow="True">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Данные карты" FontSize="18" FontAttributes="Bold"/>
+
+                        <!-- Номер карты -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Номер карты"/>
+                            <Entry x:Name="CardNumberEntry" 
+                                   Placeholder="0000 0000 0000 0000" 
+                                   Keyboard="Numeric"
+                                   MaxLength="19"
+                                   TextChanged="OnCardNumberChanged"/>
+                            <Label x:Name="CardTypeLabel" 
+                                   Text="" 
+                                   TextColor="black" 
+                                   FontSize="14"/>
+                        </VerticalStackLayout>
+
+                        <!-- Срок действия и CVV -->
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                            <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                <Label Text="Срок действия"/>
+                                <Entry x:Name="ExpiryEntry" 
+                                       Placeholder="ММ/ГГ" 
+                                       Keyboard="Numeric"
+                                       MaxLength="5"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="5">
+                                <Label Text="CVV"/>
+                                <Entry x:Name="CvvEntry" 
+                                       Placeholder="123" 
+                                       Keyboard="Numeric"
+                                       MaxLength="3"
+                                       IsPassword="True"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Данные получателя -->
+                        <Label Text="Данные получателя" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0"/>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="ФИО"/>
+                            <Entry x:Name="NameEntry" Placeholder="Иванов Иван Иванович"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Телефон"/>
+                            <Entry x:Name="PhoneEntry" Placeholder="+7 (999) 000-00-00" Keyboard="Telephone"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Адрес доставки"/>
+                            <Editor x:Name="AddressEditor" 
+                                    Placeholder="Город, улица, дом, квартира" 
+                                    HeightRequest="80"/>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Кнопка оплаты -->
+                <Button Text="💳 Оплатить заказ" 
+                        BackgroundColor="black" 
+                        TextColor="white" 
+                        CornerRadius="25" 
+                        HeightRequest="55" 
+                        FontSize="18"
+                        Clicked="OnPayClicked"
+                        x:Name="PayButton"/>
+
+                <!-- Индикатор загрузки -->
+                <ActivityIndicator x:Name="LoadingIndicator" 
+                                   IsRunning="False" 
+                                   IsVisible="False"
+                                   Color="white"
+                                   HeightRequest="50"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <components:FooterControl Grid.Row="2"/>
+    </Grid>
+</ContentPage>

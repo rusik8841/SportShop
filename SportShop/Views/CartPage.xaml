@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:SportShop.Components"
+             x:Class="SportShop.Views.CartPage"
+             Title="Корзина" Background="SeaShell">
+
+    <Grid RowDefinitions="Auto, *, Auto, Auto, Auto">
+        <!-- Хедер -->
+        <components:HeaderControl Grid.Row="0" x:Name="headerControl"/>
+
+        <!-- Список товаров -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="15">
+                <Label Text="🛒 Ваша корзина" FontSize="24" FontAttributes="Bold"/>
+
+                <CollectionView ItemsSource="{Binding CartItems}" SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Padding="10" CornerRadius="10" Margin="0,5">
+                                <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="15">
+                                    <Image Grid.Column="0" Source="{Binding ImageUrl}" WidthRequest="80" HeightRequest="80" Aspect="AspectFill"/>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Category}" TextColor="Gray" FontSize="12"/>
+                                        <Label Text="{Binding Price, StringFormat='{0} ₽'}" TextColor="#007ACC" FontSize="16"/>
+                                        <Label Text="{Binding Quantity, StringFormat='Количество: {0}'}" TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" Spacing="5" HorizontalOptions="End">
+                                        <Button Text="🗑️" BackgroundColor="#FF4444" TextColor="White" CornerRadius="15" WidthRequest="35" HeightRequest="35" Clicked="OnRemoveClicked"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="EmptyCartLabel" Text="🛒 Корзина пуста" FontSize="18" TextColor="Gray" HorizontalOptions="Center" Margin="0,50,0,0"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Итого -->
+        <Frame Grid.Row="2" Padding="20" CornerRadius="15" Margin="20,10" HasShadow="True">
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0" Text="Итого:" FontSize="20" FontAttributes="Bold" VerticalOptions="Center"/>
+                <Label Grid.Column="1" x:Name="TotalLabel" Text="0 ₽" FontSize="24" FontAttributes="Bold" TextColor="#007ACC" VerticalOptions="Center"/>
+            </Grid>
+        </Frame>
+
+        <!-- КНОПКА ОФОРМИТЬ ЗАКАЗ -->
+        <Button Grid.Row="3" 
+                Text="💳 Оформить заказ" 
+                BackgroundColor="white" 
+                TextColor="black" 
+                CornerRadius="25" 
+                Margin="20,10" 
+                HeightRequest="55"
+                FontSize="18"
+                Clicked="OnCheckoutClicked"
+                x:Name="CheckoutButton"/>
+
+        <!-- Футер -->
+        <components:FooterControl Grid.Row="4"/>
+    </Grid>
+</ContentPage>

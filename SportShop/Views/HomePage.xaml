@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:SportShop.Components"
+             x:Class="SportShop.Views.HomePage"
+             Title="Главная"
+             Background="SeaShell">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- Хедер -->
+        <components:HeaderControl Grid.Row="0" 
+                                  x:Name="HeaderControl"/>
+
+        <!-- Контент -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <!-- Баннер -->
+                <Frame BackgroundColor="#333333" 
+                       CornerRadius="15" 
+                       Padding="30"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text=" ДОБРО ПОЖАЛОВАТЬ!" 
+                               FontSize="28" 
+                               FontAttributes="Bold" 
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Лучшие спортивные товары по выгодным ценам" 
+                               FontSize="16" 
+                               TextColor="White"
+                               HorizontalOptions="Center"/>
+                        <Button Text="Перейти в каталог" 
+                                BackgroundColor="White" 
+                                TextColor="Black"
+                                CornerRadius="25"
+                                Clicked="OnGoToCatalogClicked"
+                                HorizontalOptions="Center"
+                                Padding="30,10"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Преимущества -->
+                <Label Text="✨ Почему выбирают нас?" 
+                       FontSize="22" 
+                       FontAttributes="Bold"
+                       Margin="0,10,0,0"/>
+
+                <Grid ColumnDefinitions="*, *, *" ColumnSpacing="15">
+                    <Frame Grid.Column="0" Padding="15" CornerRadius="10" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="🚚" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Быстрая доставка" TextColor="white"  FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="от 2 дней" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" Padding="15" CornerRadius="10" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="💰" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Лучшие цены" TextColor="white" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Гарантия качества" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="2" Padding="15" CornerRadius="10" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="🛡️" FontSize="30" HorizontalOptions="Center"/>
+                            <Label Text="Гарантия" TextColor="white" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="12 месяцев" TextColor="Gray" FontSize="12" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Популярные категории -->
+                <Label Text="🔥 Популярные категории" 
+                       FontSize="22" 
+                       FontAttributes="Bold"
+                       Margin="0,10,0,0"/>
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="15" RowDefinitions="Auto, Auto" RowSpacing="15">
+                    <Frame Grid.Column="0" Grid.Row="0" Padding="20" CornerRadius="15" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="👟" FontSize="40" HorizontalOptions="Center"/>
+                            <Label Text="Обувь" TextColor="white" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" Grid.Row="0" Padding="20" CornerRadius="15" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="🏋️" FontSize="40" HorizontalOptions="Center"/>
+                            <Label Text="Инвентарь" TextColor="white" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="0" Grid.Row="1" Padding="20" CornerRadius="15" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="👕" FontSize="40" HorizontalOptions="Center"/>
+                            <Label Text="Одежда" TextColor="white" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" Grid.Row="1" Padding="20" CornerRadius="15" BackgroundColor="#333333">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="⚽" FontSize="40" HorizontalOptions="Center"/>
+                            <Label Text="Игры" TextColor="white" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Футер -->
+        <components:FooterControl Grid.Row="2"/>
+    </Grid>
+</ContentPage>
